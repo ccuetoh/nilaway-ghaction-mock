@@ -1,0 +1,21 @@
+name: NilAway smoke test
+on: [push]
+
+permissions:
+  contents: read
+
+jobs:
+  nilaway:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - uses: ccuetoh/nilaway/.github/actions/nilaway@5c116ec265d359f89a535461a864c3ab24ba8306
+        with:
+          fail-on-findings: 'false'
